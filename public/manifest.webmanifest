@@ -1,0 +1,43 @@
+{
+  "id": "/",
+  "name": "SoundDeck Studio",
+  "short_name": "SoundDeck",
+  "description": "All-in-one music workspace for artists, creators, and DJs featuring AI alignment, beat pads, multi-track DAW, Virtual DJ, Social Hub & Offline Library.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "background_color": "#0B0D10",
+  "theme_color": "#101226",
+  "share_target": {
+    "action": "/?tab=social",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

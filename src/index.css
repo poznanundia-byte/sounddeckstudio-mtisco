@@ -1,0 +1,367 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 80%;
+    background-color: #0B0D10;
+    color: #F1F5F9;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom studio hardware scrollbars (Chrome, Edge, Safari, Opera, Firefox) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #232833 #0B0D10;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232833;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333B4A;
+}
+
+/* Custom hardware range slider styling (Chrome, Edge, Safari, Opera, Firefox) */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: #1B2028;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #F59E0B;
+  cursor: pointer;
+  border: 1px solid #FDE68A;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  background: #1B2028;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #F59E0B;
+  cursor: pointer;
+  border: 1px solid #FDE68A;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb:hover {
+  transform: scale(1.12);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+  header.sticky,
+  nav.fixed {
+    background-color: #0B0D10 !important;
+  }
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: vinylSpin 3.6s linear infinite;
+}
+
+.animate-vinyl-paused {
+  animation: vinylSpin 3.6s linear infinite;
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl,
+  .animate-vinyl-paused,
+  .splash-shockwave,
+  .splash-shockwave-delayed,
+  .splash-orbit,
+  .splash-orbit-reverse,
+  .splash-light-sweep,
+  .splash-note-float,
+  .music-note-ignited,
+  .splash-eq-bar,
+  .splash-beam-shimmer {
+    animation: none !important;
+  }
+}
+
+@keyframes splashShockwave {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0.22;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+@keyframes splashOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes splashOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes splashLightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  55% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes splashNoteFloat {
+  0% {
+    transform: translateY(28px) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-130px) scale(1.18) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes noteBounceIgnite {
+  0% {
+    transform: translateY(0) scale(0.92);
+    filter: drop-shadow(0 0 0px rgba(245, 158, 11, 0));
+  }
+  35% {
+    transform: translateY(-10px) scale(1.26) rotate(-6deg);
+    filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.95));
+  }
+  68% {
+    transform: translateY(2px) scale(1.06) rotate(3deg);
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.75));
+  }
+  100% {
+    transform: translateY(-3px) scale(1.1);
+    filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.65));
+  }
+}
+
+@keyframes eqHarmonicPulse {
+  0%, 100% {
+    transform: scaleY(0.22);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes splashBeamShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.splash-shockwave {
+  animation: splashShockwave 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.splash-shockwave-delayed {
+  animation: splashShockwave 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.95s infinite;
+}
+
+.splash-orbit {
+  animation: splashOrbitSpin 9s linear infinite;
+}
+
+.splash-orbit-reverse {
+  animation: splashOrbitReverse 13s linear infinite;
+}
+
+.splash-light-sweep {
+  animation: splashLightSweep 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.splash-note-float {
+  animation: splashNoteFloat 3.4s ease-out infinite;
+}
+
+.music-note-ignited {
+  animation: noteBounceIgnite 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-eq-bar {
+  transform-origin: bottom center;
+  animation: eqHarmonicPulse 0.78s ease-in-out infinite;
+}
+
+.splash-beam-shimmer {
+  animation: splashBeamShimmer 1.35s linear infinite;
+}
+
+[data-device-layout="mobile-app"] {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+[data-device-layout="mobile-app"] button,
+[data-device-layout="mobile-app"] a,
+[data-device-layout="mobile-app"] select {
+  touch-action: manipulation;
+}
+
+@keyframes logoPulseGlow {
+  0%, 100% {
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.9));
+  }
+}
+
+.animate-logo-pulse {
+  animation: logoPulseGlow 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-pulse,
+  .live-reaction-float {
+    animation: none !important;
+  }
+}
+
+@keyframes liveReactionFloat {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.55);
+    opacity: 0;
+  }
+  12% {
+    transform: translate3d(calc(var(--reaction-drift, 0px) * 0.2), -24px, 0) scale(1.18);
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(calc(var(--reaction-drift, 0px) * -0.45), -145px, 0) scale(1);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(var(--reaction-drift, 0px), -255px, 0) scale(0.86);
+    opacity: 0;
+  }
+}
+
+.live-reaction-float {
+  animation: liveReactionFloat 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Native Unicode color emoji rendering across macOS, Windows, iOS, Android, Linux */
+.emoji-native {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "Twemoji Mozilla", "EmojiOne Color", var(--font-sans), sans-serif;
+  font-variant-emoji: emoji;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

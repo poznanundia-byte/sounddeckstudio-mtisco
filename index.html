@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SoundDeck Studio</title>
+    <meta name="theme-color" content="#101226" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SoundDeck" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/app-logo.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="description" content="All-in-one dark-mode music workspace for artists, content creators, and DJs featuring AI lyrics &amp; voice alignment, beat pads, multi-track DAW with Audacity bridge, Virtual DJ console, Social Hub, Discover &amp; BuymeSoda creator support." />
+    <meta property="og:title" content="SoundDeck Studio" />
+    <meta property="og:description" content="All-in-one dark-mode music workspace for artists, content creators, and DJs featuring AI lyrics &amp; voice alignment, beat pads, multi-track DAW with Audacity bridge, Virtual DJ console, Social Hub, Discover &amp; BuymeSoda creator support." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./app-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="./app-logo.png" />
+    <script>
+      if (typeof globalThis === 'undefined' && typeof window !== 'undefined') {
+        window.globalThis = window;
+      }
+      try {
+        var rawOffline = window.localStorage && window.localStorage.getItem('sounddeck_offline_library_songs');
+        if (rawOffline) {
+          var parsedOffline = JSON.parse(rawOffline);
+          if (Array.isArray(parsedOffline)) {
+            var changedOffline = false;
+            var repairedOffline = parsedOffline.map(function (item) {
+              if (!item || typeof item !== 'object') return item;
+              var copy = Object.assign({}, item);
+              if (typeof copy.downloadedAt !== 'string' || !copy.downloadedAt.trim()) {
+                var ts = typeof copy.savedAtMs === 'number' ? new Date(copy.savedAtMs) : new Date();
+                copy.downloadedAt = ts.toLocaleDateString() + ' ' + ts.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                changedOffline = true;
+              }
+              if (typeof copy.title !== 'string') { copy.title = 'Untitled Track'; changedOffline = true; }
+              if (typeof copy.artist !== 'string') { copy.artist = 'Unknown Artist'; changedOffline = true; }
+              if (typeof copy.album !== 'string') { copy.album = 'SoundDeck Offline Audio'; changedOffline = true; }
+              return copy;
+            });
+            if (changedOffline) {
+              window.localStorage.setItem('sounddeck_offline_library_songs', JSON.stringify(repairedOffline));
+            }
+          }
+        }
+      } catch (e) {}
+      window.__pwaDeferredPrompt = null;
+      try {
+        var savedZoomRaw = window.localStorage && window.localStorage.getItem('sounddeck_ui_zoom_v1');
+        var parsedZoom = savedZoomRaw ? Number(savedZoomRaw) : 80;
+        if (!Number.isFinite(parsedZoom) || parsedZoom < 65 || parsedZoom > 125) {
+          parsedZoom = 80;
+        }
+        document.documentElement.style.fontSize = parsedZoom + '%';
+      } catch (e) {
+        document.documentElement.style.fontSize = '80%';
+      }
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          window.__pwaDeferredPrompt = e;
+        });
+      }
+    </script>
+  </head>
+  <body class="bg-[#0B0D10] text-slate-100 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,1779 @@
+{
+  "entities": {
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Public creator profile for an artist, content creator, or DJ with BuymeSoda handle.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["artist", "creator", "dj"]
+        },
+        "buyMeSodaHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 45000
+        },
+        "coverTheme": {
+          "type": "string",
+          "enum": ["amber", "violet", "emerald", "crimson", "midnight"]
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "genres": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tiktokHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "youtubeChannel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "spotifyHandle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "CreatorPrivateInfo": {
+      "title": "CreatorPrivateInfo",
+      "description": "Isolated private PII and connected social handles for a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "phoneCountryCode": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "phoneVerified": {
+          "type": "boolean"
+        },
+        "mfaEnrolled": {
+          "type": "boolean"
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "facebookPage": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "tiktokHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "youtubeChannel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "spotifyHandle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "SocialSyncConfig": {
+      "title": "SocialSyncConfig",
+      "description": "Auto-publishing and cross-platform social sync preferences for tracks and reels across Instagram, TikTok, SoundCloud, Facebook, WhatsApp, and YouTube.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "autoPublishTracks": {
+          "type": "boolean"
+        },
+        "autoPublishReels": {
+          "type": "boolean"
+        },
+        "includeSodaCard": {
+          "type": "boolean"
+        },
+        "instagramEnabled": {
+          "type": "boolean"
+        },
+        "tiktokEnabled": {
+          "type": "boolean"
+        },
+        "soundcloudEnabled": {
+          "type": "boolean"
+        },
+        "facebookEnabled": {
+          "type": "boolean"
+        },
+        "whatsappEnabled": {
+          "type": "boolean"
+        },
+        "youtubeEnabled": {
+          "type": "boolean"
+        },
+        "spotifyEnabled": {
+          "type": "boolean"
+        },
+        "syncMetaPublicActivity": {
+          "type": "boolean"
+        },
+        "syncSpotifyMetadata": {
+          "type": "boolean"
+        },
+        "soundcloudHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "youtubeChannel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "spotifyHandle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "autoPostEnabled": {
+          "type": "boolean"
+        },
+        "autoPostProvider": {
+          "type": "string",
+          "enum": ["zapier", "ifttt", "make", "n8n", "custom"]
+        },
+        "autoPostWebhookUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "autoPostSyndicateTargets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "autoPostScheduleMode": {
+          "type": "string",
+          "enum": ["immediate", "scheduled"]
+        },
+        "autoPostScheduledForMs": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "autoPublishTracks",
+        "autoPublishReels",
+        "includeSodaCard",
+        "instagramEnabled",
+        "tiktokEnabled",
+        "soundcloudEnabled",
+        "facebookEnabled",
+        "whatsappEnabled",
+        "updatedAt"
+      ]
+    },
+    "MusicProject": {
+      "title": "MusicProject",
+      "description": "Saved lyrics, beat settings, multitrack DAW state, MIDI notes, effects, and voice alignment notes created in Music Creation or DAW.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["beat", "recording", "song"]
+        },
+        "genre": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "bpm": {
+          "type": "number"
+        },
+        "musicalKey": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "timeSignature": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "lyrics": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "alignmentNotes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "kitName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "studioStateJson": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "genre", "bpm", "createdAt", "updatedAt"]
+    },
+    "SocialCampaign": {
+      "title": "SocialCampaign",
+      "description": "Saved social media content creation draft targeted to Instagram, Facebook, TikTok, or WhatsApp.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["instagram", "facebook", "tiktok", "whatsapp", "youtube"]
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2200
+        },
+        "trackTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "platform", "headline", "caption", "createdAt"]
+    },
+    "SocialCampaignComment": {
+      "title": "SocialCampaignComment",
+      "description": "User comments on creator social campaigns.",
+      "type": "object",
+      "properties": {
+        "campaignId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["campaignId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "SodaSupport": {
+      "title": "SodaSupport",
+      "description": "BuymeSoda support pledge from a fan or creator to an artist, content creator, or webapp owner.",
+      "type": "object",
+      "properties": {
+        "supporterId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "supporterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "recipientHandle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "recipientRole": {
+          "type": "string",
+          "enum": ["artist", "creator", "dj", "owner"]
+        },
+        "sodaCount": {
+          "type": "integer"
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["supporterId", "supporterName", "recipientHandle", "recipientRole", "sodaCount", "amountUsd", "createdAt"]
+    },
+    "PadSampleAssignment": {
+      "title": "PadSampleAssignment",
+      "description": "Custom Discover audio sample assignment mapped to a specific Music Creation beat pad.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "padId": {
+          "type": "string",
+          "enum": [
+            "kick808",
+            "snare",
+            "clap",
+            "hihatClosed",
+            "hihatOpen",
+            "logDrum",
+            "rimshot",
+            "shaker",
+            "subBass",
+            "rhodesC",
+            "rhodesF",
+            "rhodesG",
+            "pluck",
+            "brass",
+            "airhorn",
+            "scratch",
+            "nyatiti",
+            "talkingDrum",
+            "djembe",
+            "tabla",
+            "darbuka",
+            "steelpan",
+            "marimba",
+            "vocalChop",
+            "isukuti",
+            "kayamba",
+            "orutu",
+            "mbira",
+            "udu",
+            "kora",
+            "sitar",
+            "taiko"
+          ]
+        },
+        "sampleName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["catalog", "custom_audio"]
+        },
+        "sourceTrackId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "grooveStyle": {
+          "type": "string",
+          "enum": [
+            "afro",
+            "house",
+            "trap",
+            "gengetone",
+            "urbantone",
+            "benga",
+            "amapiano",
+            "drill",
+            "gospel",
+            "reggae",
+            "dancehall",
+            "bongo",
+            "soukous",
+            "reggaeton",
+            "boombap",
+            "arabic",
+            "desi",
+            "lofi",
+            "kapuka",
+            "mugithi",
+            "ohangla",
+            "chakacha",
+            "highlife",
+            "gqom",
+            "baile",
+            "garage"
+          ]
+        },
+        "bpm": {
+          "type": "number"
+        },
+        "sliceStartSec": {
+          "type": "number"
+        },
+        "sliceDurationSec": {
+          "type": "number"
+        },
+        "audioBase64": {
+          "type": "string",
+          "maxLength": 300000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "padId",
+        "sampleName",
+        "sourceType",
+        "sourceTrackId",
+        "grooveStyle",
+        "bpm",
+        "sliceStartSec",
+        "sliceDurationSec",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityActivity": {
+      "title": "CommunityActivity",
+      "description": "Live community feed item capturing shared tracks, user interactions, and project milestones.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["artist", "creator", "dj", "listener"]
+        },
+        "activityType": {
+          "type": "string",
+          "enum": ["interaction", "shared_track", "milestone"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "trackTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "bpm": {
+          "type": "number"
+        },
+        "grooveStyle": {
+          "type": "string",
+          "enum": [
+            "afro",
+            "house",
+            "trap",
+            "gengetone",
+            "urbantone",
+            "benga",
+            "amapiano",
+            "drill",
+            "gospel",
+            "reggae",
+            "dancehall",
+            "bongo",
+            "soukous",
+            "reggaeton",
+            "boombap",
+            "arabic",
+            "desi",
+            "lofi",
+            "kapuka",
+            "mugithi",
+            "ohangla",
+            "chakacha",
+            "highlife",
+            "gqom",
+            "baile",
+            "garage"
+          ]
+        },
+        "milestoneTag": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "likesCount": {
+          "type": "integer"
+        },
+        "commentsCount": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorRole",
+        "activityType",
+        "title",
+        "detail",
+        "likesCount",
+        "commentsCount",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityActivityComment": {
+      "title": "CommunityActivityComment",
+      "description": "Community reply or engagement comment on a live activity feed entry.",
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "activityId",
+        "authorId",
+        "authorName",
+        "text",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "VocalPreset": {
+      "title": "VocalPreset",
+      "description": "User-saved custom Vocal Intelligence EQ, compression, de-essing, and pitch preset.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "presetJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 8000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "presetJson", "createdAt"]
+    },
+    "StudioCollaboration": {
+      "title": "StudioCollaboration",
+      "description": "Shared collaborative music workspace room tracking collaborators, roles, track comments, and project versions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "bpm": {
+          "type": "number"
+        },
+        "musicalKey": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "collaboratorEmails": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 160 }
+        },
+        "stateJson": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectTitle", "bpm", "collaboratorEmails", "stateJson", "createdAt", "updatedAt"]
+    },
+    "StudioExportLog": {
+      "title": "StudioExportLog",
+      "description": "Immutable export & ownership audit record for rendered WAV, MP3, stems, and project backups.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "format": {
+          "type": "string",
+          "enum": ["wav", "mp3", "stems", "backup_json"]
+        },
+        "sampleRate": {
+          "type": "integer"
+        },
+        "bitDepth": {
+          "type": "integer"
+        },
+        "sizeBytes": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectTitle", "fileName", "format", "sampleRate", "sizeBytes", "createdAt"]
+    },
+    "SocialOmnichannelEvent": {
+      "title": "SocialOmnichannelEvent",
+      "description": "Two-way synchronized social post, reel, direct message, comment, or call event across Instagram, TikTok, WhatsApp, Facebook, and YouTube with admin monitoring.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["instagram", "tiktok", "whatsapp", "facebook", "youtube"]
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["post", "reel", "message", "call", "comment"]
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["outbound", "inbound"]
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorHandle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2200
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["synced", "pending", "flagged", "resolved"]
+        },
+        "callState": {
+          "type": "string",
+          "enum": ["ringing", "active", "ended", "missed"]
+        },
+        "replyText": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "platform",
+        "eventType",
+        "direction",
+        "authorName",
+        "title",
+        "body",
+        "status",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserAccountMetric": {
+      "title": "UserAccountMetric",
+      "description": "Account creation and login telemetry per authenticated user, readable only by the user and verified studio admins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "role": {
+          "type": "string",
+          "enum": ["artist", "creator", "dj", "listener"]
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password", "phone", "unknown"]
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "loginCount": {
+          "type": "integer"
+        },
+        "signupCounted": {
+          "type": "boolean"
+        },
+        "browserName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "deviceCategory": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "accountCreatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "authProvider",
+        "emailVerified",
+        "loginCount",
+        "signupCounted",
+        "accountCreatedAt",
+        "lastLoginAt",
+        "updatedAt"
+      ]
+    },
+    "SocialAppLink": {
+      "title": "SocialAppLink",
+      "description": "User-connected external social media app link supporting native App Form deep links, WebApp Form share/upload URLs, and optional automation webhooks across Instagram, WhatsApp, X, YouTube, TikTok, Snapchat, and custom apps.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "instagram",
+            "whatsapp",
+            "x",
+            "youtube",
+            "tiktok",
+            "snapchat",
+            "facebook",
+            "threads",
+            "telegram",
+            "linkedin",
+            "reddit",
+            "soundcloud",
+            "spotify",
+            "discord",
+            "pinterest",
+            "custom"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "handleOrUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "appDeepLink": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "webAppUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "webhookUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "preferredForm": {
+          "type": "string",
+          "enum": ["both", "app", "webapp"]
+        },
+        "autoReceiveOnPost": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "platform",
+        "label",
+        "handleOrUrl",
+        "preferredForm",
+        "autoReceiveOnPost",
+        "enabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduledSocialPost": {
+      "title": "ScheduledSocialPost",
+      "description": "Scheduled SoundDeck project update queued to automatically push to connected social media platforms via the webhook syndication pipeline at a chosen date and time.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "projectTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "action": {
+          "type": "string",
+          "enum": ["created", "updated", "published", "test"]
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "genre": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "bpm": {
+          "type": "number"
+        },
+        "musicalKey": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["zapier", "ifttt", "make", "n8n", "custom"]
+        },
+        "webhookUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "scheduledForMs": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "sent", "failed", "cancelled"]
+        },
+        "resultMessage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "dispatchedAtMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "projectTitle",
+        "action",
+        "bpm",
+        "provider",
+        "webhookUrl",
+        "targets",
+        "scheduledForMs",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OAuthVaultCredential": {
+      "title": "OAuthVaultCredential",
+      "description": "AES-256-GCM encrypted OAuth Client ID and Client Secret vault entry for Spotify, Meta, YouTube, X, and TikTok OAuth token orchestration, strictly owner-scoped.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "providerSuite": {
+          "type": "string",
+          "enum": ["spotify", "meta", "youtube", "x", "tiktok"]
+        },
+        "encryptedPayload": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 4096
+        },
+        "iv": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 128
+        },
+        "authTag": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "keyVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "clientIdHint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "hasClientSecret": {
+          "type": "boolean"
+        },
+        "hasApiKey": {
+          "type": "boolean"
+        },
+        "orchestrationStatus": {
+          "type": "string",
+          "enum": ["connected", "expired", "error", "configured"]
+        },
+        "lastError": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "providerSuite",
+        "encryptedPayload",
+        "iv",
+        "authTag",
+        "keyVersion",
+        "clientIdHint",
+        "hasClientSecret",
+        "orchestrationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "Security Audit Log",
+      "description": "Append-only authentication and admin security audit events",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated user UID attributed to the event"
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional email associated with the event"
+        },
+        "success": {
+          "type": "boolean",
+          "description": "Whether the auth or admin action succeeded"
+        },
+        "action": {
+          "type": "string",
+          "description": "Short action identifier"
+        },
+        "ipAddress": {
+          "type": "string",
+          "description": "Origin IP or client descriptor"
+        },
+        "userAgent": {
+          "type": "string",
+          "description": "Client user-agent string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "success", "action", "createdAt"]
+    },
+    "IpBlocklistEntry": {
+      "title": "Blocked IP Address Entry",
+      "description": "Admin-managed IP blocklist record",
+      "type": "object",
+      "properties": {
+        "ipAddress": {
+          "type": "string",
+          "description": "Blocked IPv4 or IPv6 address"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for blocking"
+        },
+        "blockedBy": {
+          "type": "string",
+          "description": "Verified admin email who added the block"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ipAddress", "blockedBy", "createdAt"]
+    },
+    "AdminPasskey": {
+      "title": "Google-Account-Linked Admin Passkey",
+      "description": "FIDO2/WebAuthn public key credential bound exclusively to an authorized verified Studio Owner Google account",
+      "type": "object",
+      "properties": {
+        "credentialId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "label": { "type": "string" },
+        "spkiPublicKeyBase64": { "type": "string" },
+        "coseAlg": { "type": "integer" },
+        "signCount": { "type": "integer" },
+        "transports": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["singleDevice", "multiDevice"]
+        },
+        "backedUp": { "type": "boolean" },
+        "createdAtMs": { "type": "integer" },
+        "lastUsedAtMs": { "type": "integer" }
+      },
+      "required": [
+        "credentialId",
+        "ownerUid",
+        "ownerEmail",
+        "label",
+        "spkiPublicKeyBase64",
+        "coseAlg",
+        "signCount",
+        "deviceType",
+        "backedUp",
+        "createdAtMs",
+        "lastUsedAtMs"
+      ]
+    },
+    "UserPasskey": {
+      "title": "User Account WebAuthn Passkey",
+      "description": "FIDO2/WebAuthn public key credential for passwordless sign-in and passkey-first account recovery",
+      "type": "object",
+      "properties": {
+        "credentialId": { "type": "string", "minLength": 16, "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "maxLength": 160 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "spkiPublicKeyBase64": { "type": "string", "minLength": 16, "maxLength": 2048 },
+        "coseAlg": { "type": "integer" },
+        "signCount": { "type": "integer" },
+        "transports": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 24 }
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["singleDevice", "multiDevice"]
+        },
+        "backedUp": { "type": "boolean" },
+        "createdAtMs": { "type": "integer" },
+        "lastUsedAtMs": { "type": "integer" }
+      },
+      "required": [
+        "credentialId",
+        "ownerUid",
+        "ownerEmail",
+        "label",
+        "spkiPublicKeyBase64",
+        "coseAlg",
+        "signCount",
+        "deviceType",
+        "backedUp",
+        "createdAtMs",
+        "lastUsedAtMs"
+      ]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Native SoundDeck Social post supporting feed posts, photos, videos, short reels, livestreams, threads, news, community discussions, visual pins, professional networking, Q&A, and blogs.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorHandle": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "authorAvatar": { "type": "string", "maxLength": 45000 },
+        "authorRole": { "type": "string", "enum": ["artist", "creator", "dj", "listener"] },
+        "postFormat": {
+          "type": "string",
+          "enum": ["post", "photo", "video", "reel", "livestream", "thread", "news", "discussion", "pin", "pro", "question", "blog", "poll", "playlist"]
+        },
+        "spaceChannel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "mediaType": { "type": "string", "enum": ["none", "image", "video", "audio"] },
+        "mediaUrl": { "type": "string", "maxLength": 450000 },
+        "mediaPosterUrl": { "type": "string", "maxLength": 45000 },
+        "trackTitle": { "type": "string", "maxLength": 120 },
+        "bpm": { "type": "number" },
+        "pollOptions": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 80 }
+        },
+        "pollVotes": { "type": "object" },
+        "emojiReactions": { "type": "object" },
+        "editMetaJson": { "type": "string", "maxLength": 2000 },
+        "videoMetaJson": { "type": "string", "maxLength": 4000 },
+        "playlistId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playlistTitle": { "type": "string", "maxLength": 120 },
+        "hashtags": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 32 }
+        },
+        "likesCount": { "type": "integer" },
+        "repostsCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "isPinned": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorHandle",
+        "authorRole",
+        "postFormat",
+        "spaceChannel",
+        "body",
+        "mediaType",
+        "likesCount",
+        "repostsCount",
+        "commentsCount",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SocialPostComment": {
+      "title": "SocialPostComment",
+      "description": "Reply, thread comment, or Q&A answer on a SoundDeck Social post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 45000 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "isBestAnswer": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "text", "isBestAnswer", "isPublic", "createdAt"]
+    },
+    "SocialStory": {
+      "title": "SocialStory",
+      "description": "24-hour status or visual story shared on SoundDeck Social.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 45000 },
+        "caption": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video", "audio"] },
+        "mediaUrl": { "type": "string", "maxLength": 450000 },
+        "bgTheme": { "type": "string", "enum": ["obsidian", "amber", "emerald", "rose", "cobalt"] },
+        "expiresAtMs": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "caption", "mediaType", "bgTheme", "expiresAtMs", "isPublic", "createdAt"]
+    },
+    "SocialConnection": {
+      "title": "SocialConnection",
+      "description": "Follower/connection edge between SoundDeck Social members.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "followerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetId", "followerName", "targetName", "isPublic", "createdAt"]
+    },
+    "SocialMessage": {
+      "title": "SocialMessage",
+      "description": "Real-time direct message or community channel chat message inside SoundDeck Social.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomType": { "type": "string", "enum": ["channel", "dm"] },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderAvatar": { "type": "string", "maxLength": 45000 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "participants": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 128 }
+        },
+        "isPublicChannel": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "roomType", "senderId", "senderName", "text", "participants", "isPublicChannel", "createdAt"]
+    },
+    "SocialPlaylist": {
+      "title": "SocialPlaylist",
+      "description": "Collaborative social music queue attached to community posts or public creator sessions where listeners upvote tracks to influence playback order.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "contextType": { "type": "string", "enum": ["post", "community"] },
+        "currentTrackId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isPlaying": { "type": "boolean" },
+        "tracksCount": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "creatorId", "creatorName", "contextType", "isPlaying", "tracksCount", "isPublic", "createdAt", "updatedAt"]
+    },
+    "SocialPlaylistTrack": {
+      "title": "SocialPlaylistTrack",
+      "description": "Track entry inside a collaborative social playlist supporting live upvote ranking.",
+      "type": "object",
+      "properties": {
+        "playlistId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "artistName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "genre": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "style": {
+          "type": "string",
+          "enum": ["afro", "house", "trap", "gengetone", "urbantone", "benga", "amapiano", "drill", "gospel", "reggae", "dancehall", "bongo", "soukous", "reggaeton", "boombap", "arabic", "desi", "lofi", "kapuka", "mugithi", "ohangla", "chakacha", "highlife", "gqom", "baile", "garage"]
+        },
+        "bpm": { "type": "number" },
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "addedById": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "addedByName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "upvoterIds": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 128 }
+        },
+        "upvotesCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["queued", "playing", "played"] },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playlistId", "title", "artistName", "genre", "style", "bpm", "addedById", "addedByName", "upvoterIds", "upvotesCount", "status", "isPublic", "createdAt", "updatedAt"]
+    },
+    "StudioSpace": {
+      "title": "StudioSpace",
+      "description": "Persistent community-run audio-only chat room for real-time live jamming, beat listening, music feedback, and voice collaboration.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "category": { "type": "string", "enum": ["jam", "production", "listening", "dj", "talk", "collab"] },
+        "hostId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hostHandle": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "hostAvatar": { "type": "string", "maxLength": 45000 },
+        "speakerIds": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 128 }
+        },
+        "speakersCount": { "type": "integer" },
+        "listenersCount": { "type": "integer" },
+        "handRaiseIds": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 128 }
+        },
+        "currentBpm": { "type": "number" },
+        "grooveStyle": {
+          "type": "string",
+          "enum": ["afro", "house", "trap", "gengetone", "urbantone", "benga", "amapiano", "drill", "gospel", "reggae", "dancehall", "bongo", "soukous", "reggaeton", "boombap", "arabic", "desi", "lofi", "kapuka", "mugithi", "ohangla", "chakacha", "highlife", "gqom", "baile", "garage"]
+        },
+        "isJamming": { "type": "boolean" },
+        "isLive": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "topic", "category", "hostId", "hostName", "hostHandle", "speakerIds", "speakersCount", "listenersCount", "isLive", "isPublic", "createdAt", "updatedAt"]
+    },
+    "SocialNotification": {
+      "title": "SocialNotification",
+      "description": "Private recipient-scoped Instagram-style activity notification synced across devices for follows, comments, likes, reactions, duets, and mentions.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "actorHandle": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "actorAvatar": { "type": "string", "maxLength": 45000 },
+        "notifType": { "type": "string", "enum": ["follow", "comment", "like", "reaction", "duet", "mention"] },
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postTitle": { "type": "string", "maxLength": 140 },
+        "previewText": { "type": "string", "maxLength": 280 },
+        "emoji": { "type": "string", "maxLength": 16 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "actorHandle", "notifType", "isRead", "createdAt"]
+    },
+    "SocialCall": {
+      "title": "SocialCall",
+      "description": "WhatsApp-style 1-on-1 WebRTC voice and video call signaling session between two SoundDeck users.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "callerHandle": { "type": "string", "maxLength": 64 },
+        "callerAvatar": { "type": "string", "maxLength": 45000 },
+        "calleeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "calleeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "calleeHandle": { "type": "string", "maxLength": 64 },
+        "calleeAvatar": { "type": "string", "maxLength": 45000 },
+        "participants": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 128 }
+        },
+        "callType": { "type": "string", "enum": ["audio", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "accepted", "declined", "ended", "missed"] },
+        "offerType": { "type": "string", "enum": ["offer"] },
+        "offerSdp": { "type": "string", "maxLength": 24000 },
+        "answerType": { "type": "string", "enum": ["answer"] },
+        "answerSdp": { "type": "string", "maxLength": 24000 },
+        "callerMuted": { "type": "boolean" },
+        "callerCameraOff": { "type": "boolean" },
+        "calleeMuted": { "type": "boolean" },
+        "calleeCameraOff": { "type": "boolean" },
+        "endedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "startedAtMs": { "type": "integer" },
+        "endedAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "participants", "callType", "status", "createdAt", "updatedAt"]
+    },
+    "SocialCallCandidate": {
+      "title": "SocialCallCandidate",
+      "description": "Trickle ICE candidate exchange document scoped to an active 1-on-1 WebRTC call.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 128 }
+        },
+        "candidate": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "sdpMid": { "type": "string", "maxLength": 64 },
+        "sdpMLineIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callId", "senderId", "participants", "candidate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Public creator profiles indexed by UID."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/CreatorPrivateInfo" },
+      "description": "Isolated PII and private social handles accessible only by the owner."
+    },
+    "/users/{userId}/private/social_sync": {
+      "schema": { "$ref": "#/entities/SocialSyncConfig" },
+      "description": "Isolated Social Sync auto-publishing preferences accessible only by the owner."
+    },
+    "/users/{userId}/oauth_vault/{providerSuite}": {
+      "schema": { "$ref": "#/entities/OAuthVaultCredential" },
+      "description": "Owner-only AES-256-GCM encrypted OAuth Client ID and Client Secret vault documents for Spotify, Meta, YouTube, X, and TikTok token orchestration."
+    },
+    "/users/{userId}/social_links/{linkId}": {
+      "schema": { "$ref": "#/entities/SocialAppLink" },
+      "description": "Owner-scoped connected social media app links (Instagram, WhatsApp, X, YouTube, TikTok, Snapchat, and custom apps) for App Form and WebApp Form cross-posting."
+    },
+    "/users/{userId}/scheduled_posts/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduledSocialPost" },
+      "description": "Owner-scoped scheduled social syndication posts pushed to external webhooks at the chosen date and time."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/MusicProject" },
+      "description": "User-owned music projects, lyrics, DAW tracks/MIDI state, and beat/alignment sessions."
+    },
+    "/social_campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/SocialCampaign" },
+      "description": "User-owned social hub content campaigns for IG, FB, TikTok, and WhatsApp."
+    },
+    "/social_campaigns/{campaignId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SocialCampaignComment" },
+      "description": "Comments posted by users on creator social campaigns."
+    },
+    "/soda_supports/{supportId}": {
+      "schema": { "$ref": "#/entities/SodaSupport" },
+      "description": "BuymeSoda support pledges for artists, creators, DJs, and the webapp owner."
+    },
+    "/pad_assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/PadSampleAssignment" },
+      "description": "Per-user custom Discover sample assignments mapped to beat pads."
+    },
+    "/community_activities/{activityId}": {
+      "schema": { "$ref": "#/entities/CommunityActivity" },
+      "description": "Live community activity feed displaying user interactions, shared tracks, and project milestones."
+    },
+    "/community_activities/{activityId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CommunityActivityComment" },
+      "description": "Community comments and engagement replies on live activity feed posts."
+    },
+    "/vocal_presets/{presetId}": {
+      "schema": { "$ref": "#/entities/VocalPreset" },
+      "description": "Custom saved Vocal Intelligence DSP presets owned by individual users."
+    },
+    "/studio_collaborations/{collabId}": {
+      "schema": { "$ref": "#/entities/StudioCollaboration" },
+      "description": "Collaborative studio workspaces shared across project owners and invited collaborators."
+    },
+    "/export_logs/{exportId}": {
+      "schema": { "$ref": "#/entities/StudioExportLog" },
+      "description": "Owner-scoped export history and rights provenance logs."
+    },
+    "/social_events/{eventId}": {
+      "schema": { "$ref": "#/entities/SocialOmnichannelEvent" },
+      "description": "Two-way omnichannel posts, reels, messages, and calls across IG, TikTok, WhatsApp, Facebook, and YouTube with admin moderation."
+    },
+    "/user_account_metrics/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccountMetric" },
+      "description": "Per-user account creation and login activity counters, listable strictly by verified studio admins."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only security audit events readable strictly by verified studio admins."
+    },
+    "/ip_blocklist/{blockId}": {
+      "schema": { "$ref": "#/entities/IpBlocklistEntry" },
+      "description": "Admin-managed IP address blocklist entries."
+    },
+    "/admin_passkeys/{credentialId}": {
+      "schema": { "$ref": "#/entities/AdminPasskey" },
+      "description": "WebAuthn/FIDO2 Passkey public keys bound to verified Studio Owner Google accounts."
+    },
+    "/user_passkeys/{credentialId}": {
+      "schema": { "$ref": "#/entities/UserPasskey" },
+      "description": "User-owned WebAuthn/FIDO2 Passkey public keys for passwordless sign-in and prioritized account recovery."
+    },
+    "/social_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Native SoundDeck Social posts, threads, videos, reels, livestreams, pins, Q&A, and blogs."
+    },
+    "/social_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SocialPostComment" },
+      "description": "Replies and Q&A answers on SoundDeck Social posts."
+    },
+    "/social_stories/{storyId}": {
+      "schema": { "$ref": "#/entities/SocialStory" },
+      "description": "24-hour status and visual stories on SoundDeck Social."
+    },
+    "/social_connections/{connectionId}": {
+      "schema": { "$ref": "#/entities/SocialConnection" },
+      "description": "Creator follow and connection relationships."
+    },
+    "/social_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SocialMessage" },
+      "description": "Community channel chats and private 1-on-1 direct messages."
+    },
+    "/social_playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/SocialPlaylist" },
+      "description": "Collaborative music playlists linked to community posts or shared social rooms."
+    },
+    "/social_playlists/{playlistId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/SocialPlaylistTrack" },
+      "description": "Upvotable tracks queued inside a collaborative social playlist."
+    },
+    "/studio_spaces/{spaceId}": {
+      "schema": { "$ref": "#/entities/StudioSpace" },
+      "description": "Persistent community-run audio-only chat rooms for live jamming, listening parties, and voice collaboration."
+    },
+    "/social_notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/SocialNotification" },
+      "description": "Instagram-style activity notifications for follows, comments, likes, emoji reactions, duets, and mentions."
+    },
+    "/social_calls/{callId}": {
+      "schema": { "$ref": "#/entities/SocialCall" },
+      "description": "WhatsApp-style 1-on-1 WebRTC audio and video call signaling sessions."
+    },
+    "/social_calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/SocialCallCandidate" },
+      "description": "WebRTC ICE candidates trickled between caller and callee."
+    }
+  }
+}
